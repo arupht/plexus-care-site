@@ -75,7 +75,7 @@
         'Work email or phone: ' + replyTo,
         'Modules: ' + interest,
       ].join('\n');
-      window.location.assign('https://wa.me/918016531400?text=' + encodeURIComponent(message));
+      window.location.assign('https://wa.me/919582220608?text=' + encodeURIComponent(message));
     });
     form.querySelector('[type="submit"]').disabled = false;
   }
