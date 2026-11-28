@@ -6,7 +6,9 @@
         const active = item === tab;
         item.setAttribute('aria-selected', String(active));
         item.tabIndex = active ? 0 : -1;
-        document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        panel.hidden = !active;
+        panel.setAttribute('aria-hidden', String(!active));
       }
     }
     for (const tab of tabs) tab.addEventListener('click', () => select(tab));
@@ -26,6 +28,41 @@
     });
   }
 
+  const languageGroup = document.querySelector('[data-call-languages]');
+  if (languageGroup) {
+    const sample = document.querySelector('[data-call-example]');
+    const transcript = sample.querySelector('[data-call-transcript]');
+    const translation = sample.querySelector('[data-call-translation]');
+    const requestedTime = sample.querySelector('[data-call-time]');
+    const aroundEleven = requestedTime.textContent;
+    const calls = {
+      bn: [transcript.textContent, translation.textContent, aroundEleven],
+      kn: ['ನಾಳೆ ಬೆಳಿಗ್ಗೆ ೧೧ ಗಂಟೆಗೆ ಗೈನೆಕಾಲಜಿ ವೈದ್ಯರ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬೇಕು.', '“I need a gynaecology appointment tomorrow at 11 a.m.”', 'Tomorrow, 11 a.m.'],
+      hi: ['कल सुबह ११ बजे के आसपास गायनेकोलॉजिस्ट को दिखाना है।', '“I’d like to consult a gynaecologist tomorrow around 11 a.m.”', aroundEleven],
+      en: ['“Hi, I need a gynaecology slot for tomorrow around 11 a.m.”', '', aroundEleven],
+    };
+    const languageButtons = [...languageGroup.querySelectorAll('button')];
+    let fade;
+    for (const button of languageButtons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const language = button.dataset.language;
+        const [spoken, translated, time] = calls[language];
+        for (const item of languageButtons) item.setAttribute('aria-pressed', String(item === button));
+        transcript.lang = language;
+        transcript.textContent = spoken;
+        translation.textContent = translated;
+        translation.hidden = !translated;
+        requestedTime.textContent = time;
+        fade?.cancel();
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          fade = sample.animate([{ opacity: .58 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+        }
+      });
+    }
+    languageGroup.hidden = false;
+  }
+
   const menu = document.querySelector('.pc-menu');
   menu.closest('header').dataset.enhanced = '';
   const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
@@ -42,23 +79,37 @@
     link.addEventListener('click', closeMenu);
   });
 
-  const dialog = document.querySelector('.pc-dialog');
-  let opener;
-  for (const link of document.querySelectorAll('[data-demo]')) {
-    link.addEventListener('click', event => {
-      if (!dialog || typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      opener = link;
-      for (const checkbox of dialog.querySelectorAll('input[type="checkbox"]')) {
-        if (link.dataset.demo) checkbox.checked = checkbox.value === link.dataset.demo;
-      }
-      dialog.showModal();
-    });
+  const dialogTemplate = document.getElementById('pc-demo-template');
+  const demoSlot = document.querySelector('[data-demo-slot]');
+  if (dialogTemplate && typeof window.HTMLDialogElement?.prototype.showModal === 'function') {
+    const demoForm = demoSlot.querySelector('[data-contact-form]');
+    let activeDialog;
+    for (const link of document.querySelectorAll('[data-demo]')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (activeDialog) return;
+        const dialog = dialogTemplate.content.firstElementChild.cloneNode(true);
+        activeDialog = dialog;
+        const module = link.dataset.demo;
+        if (module) {
+          for (const field of demoForm.querySelectorAll('input[name="module"]')) {
+            field.checked = field.value === module;
+          }
+        }
+        dialog.querySelector('.pc-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => {
+          demoSlot.prepend(demoForm);
+          dialog.remove();
+          activeDialog = null;
+          (link.getClientRects().length ? link : menu).focus();
+        }, { once: true });
+        dialog.append(demoForm);
+        document.body.append(dialog);
+        dialog.showModal();
+      });
+    }
   }
-  dialog?.querySelector('.pc-close').addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('close', () => {
-    (opener?.getClientRects().length ? opener : menu)?.focus();
-  });
 
   const modules = {
     voice: 'Voice Booking',
@@ -123,16 +174,41 @@
       result.textContent = number.format(hours) + ' staff hours per month' +
         (rate === '' ? '.' : ' · ' + rupees.format(hours * Number(rate)) + ' in estimated staff time.');
     });
-    estimator.querySelector('[type="submit"]').disabled = false;
+    const calculate = estimator.querySelector('[type="submit"]');
+    calculate.disabled = false;
+    const presets = estimator.querySelector('[data-roi-presets]');
+    for (const button of presets.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        estimator.elements.claims.value = button.dataset.claims;
+        estimator.elements.current.value = button.dataset.current;
+        estimator.elements.target.value = button.dataset.target;
+        estimator.requestSubmit(calculate);
+      });
+    }
+    presets.hidden = false;
   }
 
-  const shortcut = document.querySelector('.pc-float');
-  if (shortcut) {
+  const shortcutTemplate = document.getElementById('pc-shortcut-template');
+  if (shortcutTemplate && 'IntersectionObserver' in window) {
+    const heroLink = document.querySelector('[data-voice-hero]');
+    const demoSection = document.getElementById('demo');
+    const shortcut = shortcutTemplate.content.firstElementChild.cloneNode(true);
     const key = 'plexuscare-voice-shortcut-dismissed';
-    try { shortcut.hidden = sessionStorage.getItem(key) === 'yes'; }
-    catch { shortcut.hidden = false; }
+    try { if (sessionStorage.getItem(key) === 'yes') return; } catch {}
+    const observer = new IntersectionObserver(() => {
+      const pastHero = heroLink.getBoundingClientRect().bottom <= 0;
+      const beforeDemo = demoSection.getBoundingClientRect().top >= window.innerHeight;
+      if (pastHero && beforeDemo) {
+        if (!shortcut.isConnected) document.body.append(shortcut);
+      } else {
+        shortcut.remove();
+      }
+    });
+    observer.observe(heroLink);
+    observer.observe(demoSection);
     shortcut.querySelector('button').addEventListener('click', () => {
-      shortcut.hidden = true;
+      observer.disconnect();
+      shortcut.remove();
       try { sessionStorage.setItem(key, 'yes'); } catch {}
     });
   }

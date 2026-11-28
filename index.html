@@ -75,7 +75,7 @@
 })(window, document, 'yu2i2u48j9');
 </script>
 
-<link rel="stylesheet" href="assets/css/home-commercial.css?v=292f02c48f">
+<link rel="stylesheet" href="assets/css/home-commercial.css?v=77227f5c0a">
 </head>
 <body class="pc-home">
 <a class="pc-skip" href="#main-content">Skip to content</a>
@@ -108,7 +108,7 @@
         <p class="pc-lead">PlexusCare connects multilingual appointment booking, clinical documentation, emergency triage and insurance pre-authorisation in one hospital workflow.</p>
         <div class="pc-actions">
           <a class="pc-button" href="#demo" data-demo>Book a Demo</a>
-          <a class="pc-button pc-outline" href="https://demo.plexus-care.com/" rel="nofollow"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Try Live Voice Demo</a>
+          <a class="pc-button pc-outline" href="https://demo.plexus-care.com/" rel="nofollow" data-voice-hero><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Try Live Voice Demo</a>
         </div>
       </div>
       <div class="pc-visual" aria-labelledby="pc-preview-heading">
@@ -118,20 +118,28 @@
           <button type="button" id="tab-chart" role="tab" aria-controls="preview-chart" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> EMR &amp; triage</button>
           <button type="button" id="tab-claims" role="tab" aria-controls="preview-claims" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Claims review</button>
         </div>
-        <div class="pc-preview" id="preview-voice" role="tabpanel" aria-labelledby="tab-voice" tabindex="0">
-          <div class="pc-preview-head"><strong>Bengali voice intake</strong><span class="pc-tag">Simulated call</span></div>
+        <div class="pc-preview" id="preview-voice" role="tabpanel" aria-labelledby="tab-voice" aria-hidden="false" tabindex="0">
+          <div class="pc-preview-head"><strong>Patient call preview</strong><span class="pc-tag">Simulated call</span></div>
+          <div class="pc-language-pills" role="group" aria-label="Call language" data-call-languages hidden>
+            <button type="button" data-language="bn" aria-label="Bengali" aria-pressed="true">BN</button>
+            <button type="button" data-language="kn" aria-label="Kannada" aria-pressed="false">KN</button>
+            <button type="button" data-language="hi" aria-label="Hindi" aria-pressed="false">HI</button>
+            <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+          </div>
           <div class="pc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p lang="bn">কাল সকাল ১১টার দিকে গাইনির ডাক্তার দেখাতে চাই।</p>
-          <p>“I’d like to see a gynaecologist tomorrow around 11 a.m.”</p>
-          <dl class="pc-preview-data"><div><dt>Department</dt><dd>Gynaecology</dd></div><div><dt>Requested</dt><dd>Tomorrow, around 11 a.m.</dd></div></dl>
+          <div data-call-example aria-live="polite" aria-atomic="true">
+            <p data-call-transcript lang="bn">কাল সকাল ১১টার দিকে গাইনির ডাক্তার দেখাতে চাই।</p>
+            <p data-call-translation>“I’d like to see a gynaecologist tomorrow around 11 a.m.”</p>
+            <dl class="pc-preview-data"><div><dt>Department</dt><dd>Gynaecology</dd></div><div><dt>Requested</dt><dd data-call-time>Tomorrow, around 11 a.m.</dd></div></dl>
+          </div>
           <a href="https://demo.plexus-care.com/" rel="nofollow">Try the live voice demo</a>
         </div>
-        <div class="pc-preview" id="preview-chart" role="tabpanel" aria-labelledby="tab-chart" tabindex="0" hidden>
+        <div class="pc-preview" id="preview-chart" role="tabpanel" aria-labelledby="tab-chart" aria-hidden="true" tabindex="0" hidden>
           <div class="pc-preview-head"><strong>Draft SOAP note</strong><span class="pc-tag">Sample chart</span></div>
           <dl class="pc-soap"><div><dt>Subjective</dt><dd>Patient reports breathlessness since this morning.</dd></div><div><dt>Objective</dt><dd>Arrival vitals attached.</dd></div><div><dt>Assessment</dt><dd>Awaiting clinician review.</dd></div><div><dt>Plan</dt><dd>Clinician to confirm and sign.</dd></div></dl>
           <p class="pc-flag">Triage review · Vitals and prior report brief ready</p>
         </div>
-        <div class="pc-preview" id="preview-claims" role="tabpanel" aria-labelledby="tab-claims" tabindex="0" hidden>
+        <div class="pc-preview" id="preview-claims" role="tabpanel" aria-labelledby="tab-claims" aria-hidden="true" tabindex="0" hidden>
           <div class="pc-preview-head"><strong>Pre-authorisation audit</strong><span class="pc-tag">Sample review</span></div>
           <dl class="pc-soap"><div><dt>Diagnosis and tariff</dt><dd>Match verified</dd></div><div><dt>Demographic check</dt><dd>Date of birth differs by one year</dd></div><div><dt>Next action</dt><dd>Verify the source record before submission.</dd></div></dl>
           <p class="pc-flag">Needs review · Submission pending</p>
@@ -161,13 +169,13 @@
       <button type="button" id="tab-admins" role="tab" aria-controls="team-admins" aria-selected="false" tabindex="-1">For Hospital &amp; TPA Admins</button>
       <button type="button" id="tab-partners" role="tab" aria-controls="team-partners" aria-selected="false" tabindex="-1">For Investors &amp; Partners</button>
     </div>
-    <div class="pc-team" id="team-doctors" role="tabpanel" aria-labelledby="tab-doctors" tabindex="0">
+    <div class="pc-team" id="team-doctors" role="tabpanel" aria-labelledby="tab-doctors" aria-hidden="false" tabindex="0">
       <h3>More time with patients</h3><ul><li>Start the visit with available intake details.</li><li>Review and sign structured notes from the consultation.</li><li>See an ED intake brief alongside the source records.</li></ul><a class="pc-button" href="#demo" data-demo="emr">See the clinical demo</a>
     </div>
-    <div class="pc-team" id="team-admins" role="tabpanel" aria-labelledby="tab-admins" tabindex="0" hidden>
+    <div class="pc-team" id="team-admins" role="tabpanel" aria-labelledby="tab-admins" aria-hidden="true" tabindex="0" hidden>
       <h3>Fewer enquiries and claims left waiting</h3><ul><li>Give reception a queue for after-hours appointment requests.</li><li>Catch document and policy mismatches before submission.</li><li>Measure review time and follow-up workload during a pilot.</li></ul><a class="pc-button" href="#roi">Estimate review capacity</a>
     </div>
-    <div class="pc-team" id="team-partners" role="tabpanel" aria-labelledby="tab-partners" tabindex="0" hidden>
+    <div class="pc-team" id="team-partners" role="tabpanel" aria-labelledby="tab-partners" aria-hidden="true" tabindex="0" hidden>
       <h3>Follow the workflow from intake to claims</h3><ul><li>Assess one deployment that connects reception, clinicians and claims staff.</li><li>Review pilot economics with your own volumes and staffing assumptions.</li><li>Discuss on-premises rollout and ABDM and NHCX integration pathways.</li></ul><a class="pc-button" href="#demo" data-demo>Discuss a partnership</a>
     </div>
   </section>
@@ -194,6 +202,12 @@
     <div class="pc-wrap pc-section pc-split">
       <div><p class="pc-kicker">Pilot estimator</p><h2>Estimate monthly review capacity.</h2><p>Use your own audit volumes and timings to estimate staff time and its value. The result excludes implementation and operating costs.</p></div>
       <form class="pc-demo-form pc-roi" aria-label="Review capacity estimator">
+        <fieldset class="pc-presets" data-roi-presets hidden>
+          <legend>Sample presets</legend>
+          <button type="button" data-claims="150" data-current="45" data-target="5">Clinic <span>(150 claims/mo · 45m → 5m)</span></button>
+          <button type="button" data-claims="600" data-current="60" data-target="5">50-Bed Hospital <span>(600 claims/mo · 60m → 5m)</span></button>
+          <button type="button" data-claims="2000" data-current="75" data-target="5">Multi-Specialty <span>(2,000 claims/mo · 75m → 5m)</span></button>
+        </fieldset>
         <label>Claims reviewed per month<input name="claims" type="number" min="1" max="1000000" required placeholder="e.g. 200"></label>
         <label>Current minutes per claim<input name="current" type="number" min="0.1" max="1440" step="0.1" required placeholder="e.g. 30"></label>
         <label>Estimated minutes with PlexusCare<input name="target" type="number" min="0" max="1440" step="0.1" value="5" required></label>
@@ -211,7 +225,8 @@
   <section class="pc-band" id="demo">
     <div class="pc-wrap pc-section pc-split">
       <div><p class="pc-kicker">Book a Demo</p><h2>See how it would work at your hospital.</h2><p>Tell us which workflow you’d like to see. We’ll use your request to shape the demo.</p></div>
-      <form class="pc-demo-form" data-contact-form data-clarity-mask="true" aria-label="Demo request">
+      <div class="pc-demo-slot" data-demo-slot>
+        <form class="pc-demo-form" data-contact-form data-clarity-mask="true" aria-label="Demo request">
   <label>Full Name<input name="name" autocomplete="name" required maxlength="100"></label>
   <label>Hospital / Clinic Name<input name="org" autocomplete="organization" required maxlength="120"></label>
   <label>Your Role<select name="role" required><option value="">Select your role</option><option>Doctor</option><option>Hospital Admin</option><option>TPA</option><option>Investor</option><option>Other</option></select></label>
@@ -227,37 +242,23 @@
     <button class="pc-button" type="submit" value="whatsapp" disabled>Send Demo Request via WhatsApp</button>
     <button class="pc-button pc-outline" type="submit" value="email" disabled>Send via Email</button>
   </div>
-  <noscript><p><a href="https://wa.me/919582220608">Contact PlexusCare on WhatsApp</a> · <a href="mailto:arup@plexus-care.com">Email PlexusCare</a></p></noscript>
 </form>
+        <p class="pc-contact-note">Direct response from our Bengaluru team · Prefer a call? <a href="tel:+919582220608">+91 95822 20608</a></p>
+      </div>
     </div>
   </section>
 </main>
-<dialog class="pc-dialog" id="demo-modal" aria-labelledby="pc-dialog-title">
-  <div class="pc-dialog-top"><h2 id="pc-dialog-title">Book a Live Demo</h2><button class="pc-close" type="button" aria-label="Close demo form">×</button></div>
-  <form class="pc-demo-form" data-contact-form data-clarity-mask="true" aria-label="Demo request">
-  <label>Full Name<input name="name" autocomplete="name" required maxlength="100"></label>
-  <label>Hospital / Clinic Name<input name="org" autocomplete="organization" required maxlength="120"></label>
-  <label>Your Role<select name="role" required><option value="">Select your role</option><option>Doctor</option><option>Hospital Admin</option><option>TPA</option><option>Investor</option><option>Other</option></select></label>
-  <label>Work Email or Phone<input name="contact" required maxlength="150"></label>
-  <fieldset><legend>Module of Interest</legend>
-    <label><input type="checkbox" name="module" value="voice"> Voice Booking</label>
-    <label><input type="checkbox" name="module" value="emr"> Smart EMR</label>
-    <label><input type="checkbox" name="module" value="claims"> Claims Auto-Adjudication</label>
-    <label><input type="checkbox" name="module" value="triage"> ED Triage</label>
-  </fieldset>
-  <p>Opens a draft for you to review and send. Please leave out patient details.</p>
-  <div class="pc-form-actions">
-    <button class="pc-button" type="submit" value="whatsapp" disabled>Send Demo Request via WhatsApp</button>
-    <button class="pc-button pc-outline" type="submit" value="email" disabled>Send via Email</button>
+<template id="pc-demo-template">
+  <dialog class="pc-dialog" id="demo-modal" aria-labelledby="pc-dialog-title">
+    <div class="pc-dialog-top"><h2 id="pc-dialog-title">Book a Live Demo</h2><button class="pc-close" type="button" aria-label="Close demo form">×</button></div>
+  </dialog>
+</template>
+<template id="pc-shortcut-template">
+  <div class="pc-float">
+    <a href="https://demo.plexus-care.com/" rel="nofollow"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Try Live Voice AI</a>
+    <button type="button" aria-label="Dismiss live Voice AI shortcut">×</button>
   </div>
-  <noscript><p><a href="https://wa.me/919582220608">Contact PlexusCare on WhatsApp</a> · <a href="mailto:arup@plexus-care.com">Email PlexusCare</a></p></noscript>
-</form>
-</dialog>
-<div class="pc-float" hidden>
-  <a href="https://demo.plexus-care.com/" rel="nofollow"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Try Live Voice AI</a>
-  <button type="button" aria-label="Dismiss live Voice AI shortcut">×</button>
-</div>
-
+</template>
 <footer class="foot">
   <div class="wrap">
     <p class="notice">
@@ -321,6 +322,6 @@
 </aside>
 
 <script src="assets/js/plexus.js?v=604554624d" defer></script>
-<script src="assets/js/home-commercial.js?v=e53677d3e5" defer></script>
+<script src="assets/js/home-commercial.js?v=1db3206ab6" defer></script>
 </body>
 </html>
