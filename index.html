@@ -75,7 +75,7 @@
 })(window, document, 'yu2i2u48j9');
 </script>
 
-<link rel="stylesheet" href="assets/css/home-commercial.css?v=77227f5c0a">
+<link rel="stylesheet" href="assets/css/home-commercial.css?v=fd54e23800">
 </head>
 <body class="pc-home">
 <a class="pc-skip" href="#main-content">Skip to content</a>
@@ -112,36 +112,63 @@
         </div>
       </div>
       <div class="pc-visual" aria-labelledby="pc-preview-heading">
+        <div class="pc-console-bar">
+          <span class="pc-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="pc-console-status">Workflow simulation</span>
+        </div>
         <h2 id="pc-preview-heading">One connected workflow</h2>
         <div class="pc-steps" role="tablist" aria-label="Explore the workflow">
           <button type="button" id="tab-voice" role="tab" aria-controls="preview-voice" aria-selected="true"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Voice intake</button>
           <button type="button" id="tab-chart" role="tab" aria-controls="preview-chart" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> EMR &amp; triage</button>
           <button type="button" id="tab-claims" role="tab" aria-controls="preview-claims" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Claims review</button>
         </div>
+        <div class="pc-cycle" data-workflow-cycle hidden>
+          <span class="pc-cycle-track" aria-hidden="true"><span></span></span>
+          <button type="button">Pause auto-cycle</button>
+        </div>
         <div class="pc-preview" id="preview-voice" role="tabpanel" aria-labelledby="tab-voice" aria-hidden="false" tabindex="0">
-          <div class="pc-preview-head"><strong>Patient call preview</strong><span class="pc-tag">Simulated call</span></div>
+          <div class="pc-preview-head"><strong>Patient call preview</strong><span class="pc-tag">Intake engine</span></div>
           <div class="pc-language-pills" role="group" aria-label="Call language" data-call-languages hidden>
             <button type="button" data-language="bn" aria-label="Bengali" aria-pressed="true">BN</button>
             <button type="button" data-language="kn" aria-label="Kannada" aria-pressed="false">KN</button>
             <button type="button" data-language="hi" aria-label="Hindi" aria-pressed="false">HI</button>
             <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
           </div>
-          <div class="pc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pc-sample-controls">
+            <button type="button" class="pc-sample-button" data-sample-play aria-describedby="pc-sample-mode" hidden>Play Voice Sample</button>
+            <span id="pc-sample-mode">Visual simulation</span>
+            <div class="pc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
           <div data-call-example aria-live="polite" aria-atomic="true">
             <p data-call-transcript lang="bn">কাল সকাল ১১টার দিকে গাইনির ডাক্তার দেখাতে চাই।</p>
             <p data-call-translation>“I’d like to see a gynaecologist tomorrow around 11 a.m.”</p>
-            <dl class="pc-preview-data"><div><dt>Department</dt><dd>Gynaecology</dd></div><div><dt>Requested</dt><dd data-call-time>Tomorrow, around 11 a.m.</dd></div></dl>
+            <dl class="pc-preview-data pc-entities">
+              <div><dt>Dept</dt><dd>Gynaecology <span aria-hidden="true">✓</span></dd></div>
+              <div><dt>Slot</dt><dd><span data-call-time>Tomorrow, around 11 a.m.</span> <span aria-hidden="true">✓</span></dd></div>
+            </dl>
           </div>
           <a href="https://demo.plexus-care.com/" rel="nofollow">Try the live voice demo</a>
         </div>
         <div class="pc-preview" id="preview-chart" role="tabpanel" aria-labelledby="tab-chart" aria-hidden="true" tabindex="0" hidden>
           <div class="pc-preview-head"><strong>Draft SOAP note</strong><span class="pc-tag">Sample chart</span></div>
+          <div class="pc-triage-strip">
+            <span>Triage Acuity <strong>Priority Review</strong></span>
+            <svg class="pc-trace" viewBox="0 0 164 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M1 19h31l7-4 6 4h13l5 5 8-20 9 25 6-10h13l8-5 7 5h49"/>
+              <path class="pc-trace-pulse" pathLength="100" d="M1 19h31l7-4 6 4h13l5 5 8-20 9 25 6-10h13l8-5 7 5h49"/>
+            </svg>
+          </div>
           <dl class="pc-soap"><div><dt>Subjective</dt><dd>Patient reports breathlessness since this morning.</dd></div><div><dt>Objective</dt><dd>Arrival vitals attached.</dd></div><div><dt>Assessment</dt><dd>Awaiting clinician review.</dd></div><div><dt>Plan</dt><dd>Clinician to confirm and sign.</dd></div></dl>
-          <p class="pc-flag">Triage review · Vitals and prior report brief ready</p>
+          <p class="pc-flag">Vitals and prior report brief ready</p>
         </div>
         <div class="pc-preview" id="preview-claims" role="tabpanel" aria-labelledby="tab-claims" aria-hidden="true" tabindex="0" hidden>
           <div class="pc-preview-head"><strong>Pre-authorisation audit</strong><span class="pc-tag">Sample review</span></div>
-          <dl class="pc-soap"><div><dt>Diagnosis and tariff</dt><dd>Match verified</dd></div><div><dt>Demographic check</dt><dd>Date of birth differs by one year</dd></div><div><dt>Next action</dt><dd>Verify the source record before submission.</dd></div></dl>
+          <div class="pc-audit-track" aria-hidden="true"><span></span></div>
+          <dl class="pc-audit">
+            <div><dt>Diagnosis &amp; Tariff</dt><dd><span class="pc-status-ok">Verified <span aria-hidden="true">✓</span></span></dd></div>
+            <div><dt>Demographic Check</dt><dd><span class="pc-status-warn">1-Yr DOB Mismatch Flagged</span></dd></div>
+          </dl>
+          <p>Verify the source record before submission.</p>
           <p class="pc-flag">Needs review · Submission pending</p>
         </div>
       </div>
@@ -199,8 +226,45 @@
     </div>
   </section>
   <section class="pc-band" id="roi">
-    <div class="pc-wrap pc-section pc-split">
-      <div><p class="pc-kicker">Pilot estimator</p><h2>Estimate monthly review capacity.</h2><p>Use your own audit volumes and timings to estimate staff time and its value. The result excludes implementation and operating costs.</p></div>
+    <div class="pc-wrap pc-section">
+      <p class="pc-kicker">Pilot estimator</p><h2>Estimate your hospital's pilot impact.</h2>
+      <div class="pc-estimator">
+        <div class="pc-persona-tabs pc-estimator-tabs" role="tablist" aria-label="Choose a pilot estimator">
+          <button type="button" id="tab-roi-voice" role="tab" aria-controls="roi-voice" aria-selected="true"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Plexus Voice · Admission &amp; OPD Desk</button>
+          <button type="button" id="tab-roi-claims" role="tab" aria-controls="roi-claims" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Plexus Claims · Pre-Auth Audit</button>
+        </div>
+        <div id="roi-voice" role="tabpanel" aria-labelledby="tab-roi-voice" aria-hidden="false">
+          <form class="pc-demo-form pc-voice-roi" aria-label="Voice pilot estimator">
+            <fieldset class="pc-presets" data-voice-presets hidden>
+              <legend>Sample presets</legend>
+              <button type="button" data-calls="1200" data-missed="25" data-value="800">Clinic <span>(1,200 calls/mo · 25% missed · ₹800 avg)</span></button>
+              <button type="button" data-calls="4500" data-missed="30" data-value="1500">50-Bed Hospital <span>(4,500 calls/mo · 30% missed · ₹1,500 avg)</span></button>
+              <button type="button" data-calls="15000" data-missed="35" data-value="2500">Multi-Specialty <span>(15,000 calls/mo · 35% missed · ₹2,500 avg)</span></button>
+            </fieldset>
+            <div class="pc-estimate-inputs">
+              <label>Monthly inbound calls<input name="calls" type="number" min="0" max="1000000" required placeholder="e.g. 4500"></label>
+              <label>Missed / after-hours call rate (%)<input name="missed" type="number" min="0" max="100" step="any" value="30" required></label>
+              <label>Call-to-booking conversion rate (%)<input name="conversion" type="number" min="0" max="100" step="any" value="40" required></label>
+              <label>Avg. OPD / admission enquiry value (₹, optional)<input name="value" type="number" min="0" max="1000000" step="any" placeholder="e.g. 1500"></label>
+            </div>
+            <div class="pc-form-actions"><button class="pc-button" type="submit" disabled>Calculate estimate</button></div>
+            <div aria-live="polite" aria-atomic="true">
+              <p data-voice-empty>Enter a monthly call volume or choose a sample preset.</p>
+              <div data-voice-results hidden>
+                <dl class="pc-voice-metrics">
+                  <div><dt>Missed calls captured</dt><dd data-result="captured"></dd></div>
+                  <div><dt>Additional bookings / month</dt><dd data-result="booked"></dd></div>
+                  <div><dt>Front-desk hours saved / month</dt><dd data-result="hours"></dd></div>
+                </dl>
+                <p class="pc-voice-revenue" data-revenue hidden>Estimated monthly revenue retained <strong data-result="revenue"></strong></p>
+              </div>
+            </div>
+            <p>Illustrative estimate based on your inputs. Excludes implementation and operating costs. Staff time assumes 3.5 minutes saved per inbound call.</p>
+            <div class="pc-form-actions" data-voice-request hidden><a class="pc-button" data-demo="voice" data-voice-estimate href="#demo">Request a Voice Pilot with These Numbers</a></div>
+          </form>
+        </div>
+        <div id="roi-claims" role="tabpanel" aria-labelledby="tab-roi-claims" aria-hidden="true" hidden>
+          <p>Use your own audit volumes and timings to estimate staff time and its value. The result excludes implementation and operating costs.</p>
       <form class="pc-demo-form pc-roi" aria-label="Review capacity estimator">
         <fieldset class="pc-presets" data-roi-presets hidden>
           <legend>Sample presets</legend>
@@ -215,6 +279,8 @@
         <button class="pc-button" type="submit" disabled>Calculate estimate</button>
         <output aria-live="polite">Enter your figures to see an estimate.</output>
       </form>
+        </div>
+      </div>
     </div>
   </section>
   <section class="pc-wrap pc-section" id="about">
@@ -251,6 +317,7 @@
 <template id="pc-demo-template">
   <dialog class="pc-dialog" id="demo-modal" aria-labelledby="pc-dialog-title">
     <div class="pc-dialog-top"><h2 id="pc-dialog-title">Book a Live Demo</h2><button class="pc-close" type="button" aria-label="Close demo form">×</button></div>
+    <p class="pc-pilot-context" data-pilot-context hidden></p>
   </dialog>
 </template>
 <template id="pc-shortcut-template">
@@ -322,6 +389,6 @@
 </aside>
 
 <script src="assets/js/plexus.js?v=604554624d" defer></script>
-<script src="assets/js/home-commercial.js?v=1db3206ab6" defer></script>
+<script src="assets/js/home-commercial.js?v=025dcdfc6e" defer></script>
 </body>
 </html>

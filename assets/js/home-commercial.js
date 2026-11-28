@@ -1,4 +1,66 @@
 (() => {
+  function cycleWorkflow(tablist, tabs, select) {
+    const consoleCard = tablist.closest('.pc-visual');
+    const controls = consoleCard.querySelector('[data-workflow-cycle]');
+    const toggle = controls.querySelector('button');
+    const progress = controls.querySelector('.pc-cycle-track span');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let cycling = true;
+    let inView = false;
+    let hovering = false;
+    let animation;
+
+    function advance() {
+      const current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+      if (animation?.playState === 'finished') select(tabs[(current + 1) % tabs.length]);
+      animation = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 6000, fill: 'both' });
+      animation.onfinish = advance;
+    }
+
+    function sync() {
+      controls.hidden = reduced.matches;
+      consoleCard.toggleAttribute('data-motion-idle', !inView || document.hidden || reduced.matches);
+      const focused = consoleCard.contains(document.activeElement);
+      if (cycling && inView && !hovering && !focused && !document.hidden && !reduced.matches) {
+        if (!animation) advance();
+        else if (animation.playState === 'paused') animation.play();
+      } else if (animation?.playState === 'running') {
+        animation.pause();
+      }
+    }
+
+    function setCycling(enabled) {
+      cycling = enabled;
+      animation?.cancel();
+      animation = null;
+      toggle.textContent = cycling ? 'Pause auto-cycle' : 'Resume auto-cycle';
+      sync();
+    }
+
+    toggle.addEventListener('click', () => setCycling(!cycling));
+    consoleCard.addEventListener('click', event => {
+      if (cycling && !controls.contains(event.target)) setCycling(false);
+    });
+    tablist.addEventListener('keydown', event => {
+      if (cycling && event.target.getAttribute('role') === 'tab' &&
+          ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) setCycling(false);
+    });
+    consoleCard.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') hovering = true;
+      sync();
+    });
+    consoleCard.addEventListener('pointerleave', () => { hovering = false; sync(); });
+    consoleCard.addEventListener('focusin', sync);
+    consoleCard.addEventListener('focusout', () => requestAnimationFrame(sync));
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .15;
+      sync();
+    }, { threshold: .15 }).observe(consoleCard);
+    sync();
+  }
+
   for (const tablist of document.querySelectorAll('[role="tablist"]')) {
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
     function select(tab) {
@@ -26,6 +88,9 @@
       select(tabs[next]);
       tabs[next].focus();
     });
+    if (tablist.classList.contains('pc-steps') && 'IntersectionObserver' in window) {
+      cycleWorkflow(tablist, tabs, select);
+    }
   }
 
   const languageGroup = document.querySelector('[data-call-languages]');
@@ -63,6 +128,31 @@
     languageGroup.hidden = false;
   }
 
+  const playSample = document.querySelector('[data-sample-play]');
+  if (playSample) {
+    const voicePanel = playSample.closest('[role="tabpanel"]');
+    let playback;
+    function stopSample() {
+      clearTimeout(playback);
+      playback = null;
+      voicePanel.removeAttribute('data-playing');
+      playSample.textContent = 'Play Voice Sample';
+    }
+    playSample.addEventListener('click', () => {
+      if (playback) {
+        stopSample();
+        return;
+      }
+      voicePanel.dataset.playing = '';
+      playSample.textContent = 'Stop Voice Sample';
+      playback = setTimeout(stopSample, 2800);
+    });
+    new MutationObserver(() => {
+      if (voicePanel.hidden && playback) stopSample();
+    }).observe(voicePanel, { attributeFilter: ['hidden'] });
+    playSample.hidden = false;
+  }
+
   const menu = document.querySelector('.pc-menu');
   menu.closest('header').dataset.enhanced = '';
   const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
@@ -97,8 +187,15 @@
             field.checked = field.value === module;
           }
         }
+        if ('voiceEstimate' in link.dataset) {
+          const summary = dialog.querySelector('[data-pilot-context]');
+          summary.textContent = link.dataset.voiceEstimate;
+          summary.hidden = false;
+          demoForm.dataset.pilotEstimate = link.dataset.voiceEstimate;
+        }
         dialog.querySelector('.pc-close').addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => {
+          delete demoForm.dataset.pilotEstimate;
           demoSlot.prepend(demoForm);
           dialog.remove();
           activeDialog = null;
@@ -139,14 +236,16 @@
         return;
       }
       const interest = details.getAll('module').map(key => modules[key]).join(', ') || 'Help me choose';
-      const message = [
+      const messageLines = [
         'Hello PlexusCare, I’d like to book a live demo.',
         'Name: ' + details.get('name').trim(),
         'Hospital / clinic: ' + details.get('org').trim(),
         'Role: ' + details.get('role'),
         'Work email or phone: ' + replyTo,
         'Modules: ' + interest,
-      ].join('\n');
+      ];
+      if (form.dataset.pilotEstimate) messageLines.push(form.dataset.pilotEstimate);
+      const message = messageLines.join('\n');
       if (event.submitter?.value === 'email') {
         const subject = encodeURIComponent('PlexusCare demo request');
         window.location.assign('mailto:arup@plexus-care.com?subject=' + subject + '&body=' + encodeURIComponent(message.replace(/\n/g, '\r\n')));
@@ -155,6 +254,58 @@
       }
     });
     for (const button of form.querySelectorAll('[type="submit"]')) button.disabled = false;
+  }
+
+  const voiceEstimator = document.querySelector('.pc-voice-roi');
+  if (voiceEstimator) {
+    const number = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+    const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    const fields = voiceEstimator.elements;
+    const presets = voiceEstimator.querySelector('[data-voice-presets]');
+    const empty = voiceEstimator.querySelector('[data-voice-empty]');
+    const results = voiceEstimator.querySelector('[data-voice-results]');
+    const revenueRow = results.querySelector('[data-revenue]');
+    const values = Object.fromEntries([...results.querySelectorAll('[data-result]')].map(node => [node.dataset.result, node]));
+    const request = voiceEstimator.querySelector('[data-voice-request]');
+    const requestLink = request.querySelector('a');
+    function calculateVoice() {
+      const valid = voiceEstimator.checkValidity();
+      empty.hidden = valid;
+      results.hidden = request.hidden = !valid;
+      if (!valid) return;
+      const calls = fields.calls.valueAsNumber;
+      const missed = fields.missed.valueAsNumber;
+      const conversion = fields.conversion.valueAsNumber;
+      const value = Number(fields.value.value);
+      const captured = calls * missed / 100;
+      const booked = Math.round(captured * conversion / 100);
+      const hours = Math.round(calls * 3.5 / 60);
+      const revenue = rupees.format(booked * value);
+      values.captured.textContent = number.format(captured);
+      values.booked.textContent = number.format(booked);
+      values.hours.textContent = number.format(hours);
+      values.revenue.textContent = revenue;
+      revenueRow.hidden = value <= 0;
+      requestLink.dataset.voiceEstimate =
+        `Illustrative Voice pilot estimate: ${number.format(calls)} inbound calls/mo, ${number.format(missed)}% missed, ${number.format(conversion)}% conversion. ${number.format(captured)} calls captured, ${number.format(booked)} additional bookings and ${number.format(hours)} staff hours saved per month.` +
+        (value > 0 ? ` Average enquiry value: ${rupees.format(value)}. Estimated monthly revenue retained: ${revenue}.` : '');
+    }
+    voiceEstimator.addEventListener('input', calculateVoice);
+    voiceEstimator.addEventListener('submit', event => {
+      event.preventDefault();
+      calculateVoice();
+    });
+    for (const button of presets.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        fields.calls.value = button.dataset.calls;
+        fields.missed.value = button.dataset.missed;
+        fields.value.value = button.dataset.value;
+        calculateVoice();
+      });
+    }
+    presets.hidden = false;
+    voiceEstimator.querySelector('[type="submit"]').disabled = false;
+    calculateVoice();
   }
 
   const estimator = document.querySelector('.pc-roi');
