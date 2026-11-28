@@ -75,7 +75,7 @@
 })(window, document, 'yu2i2u48j9');
 </script>
 
-<link rel="stylesheet" href="assets/css/home-commercial.css?v=fd54e23800">
+<link rel="stylesheet" href="assets/css/home-commercial.css?v=3398b43ae5">
 </head>
 <body class="pc-home">
 <a class="pc-skip" href="#main-content">Skip to content</a>
@@ -104,7 +104,7 @@
     <div class="pc-wrap pc-hero-grid">
       <div>
         <p class="pc-kicker">Hospital operations software · ABDM &amp; NHCX integration pathways</p>
-        <h1>From patient call to claim readiness.</h1>
+        <h1>From patient call <span class="pc-hero-accent">to claim readiness.</span></h1>
         <p class="pc-lead">PlexusCare connects multilingual appointment booking, clinical documentation, emergency triage and insurance pre-authorisation in one hospital workflow.</p>
         <div class="pc-actions">
           <a class="pc-button" href="#demo" data-demo>Book a Demo</a>
@@ -114,7 +114,8 @@
       <div class="pc-visual" aria-labelledby="pc-preview-heading">
         <div class="pc-console-bar">
           <span class="pc-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="pc-console-status">Workflow simulation</span>
+          <span class="pc-console-status">Workflow simulation <span aria-hidden="true">·</span> <span data-console-module>Voice intake</span></span>
+          <span class="pc-console-step" data-console-step>Step 1/3</span>
         </div>
         <h2 id="pc-preview-heading">One connected workflow</h2>
         <div class="pc-steps" role="tablist" aria-label="Explore the workflow">
@@ -165,8 +166,8 @@
           <div class="pc-preview-head"><strong>Pre-authorisation audit</strong><span class="pc-tag">Sample review</span></div>
           <div class="pc-audit-track" aria-hidden="true"><span></span></div>
           <dl class="pc-audit">
-            <div><dt>Diagnosis &amp; Tariff</dt><dd><span class="pc-status-ok">Verified <span aria-hidden="true">✓</span></span></dd></div>
-            <div><dt>Demographic Check</dt><dd><span class="pc-status-warn">1-Yr DOB Mismatch Flagged</span></dd></div>
+            <div><dt>Diagnosis &amp; Tariff</dt><dd><span class="pc-status-ok"><span aria-hidden="true">✓</span> Match Verified</span></dd></div>
+            <div><dt>Demographic Check</dt><dd><span class="pc-status-warn"><span aria-hidden="true">⚠</span> DOB Differs by 1 Year</span></dd></div>
           </dl>
           <p>Verify the source record before submission.</p>
           <p class="pc-flag">Needs review · Submission pending</p>
@@ -180,15 +181,31 @@
     <article><strong>24/7 intake</strong><span>Designed for routine and after-hours calls</span></article>
     <article><strong>On-premises</strong><span>Deployment option with scoped ABDM and NHCX integration</span></article>
   </div></section>
-  <section class="pc-wrap pc-section" id="solutions">
+  <section class="pc-band" id="solutions"><div class="pc-wrap pc-section">
     <p class="pc-kicker">Solutions</p><h2>Less re-entry across the hospital.</h2>
     <div class="pc-cards">
-      <article id="plexus-voice"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><h3>Plexus Voice</h3><p class="pc-sub">AI Voice Booking &amp; Admission Desk</p><p>Answer calls in four languages, capture appointment and admission enquiries, and give reception a clear follow-up queue.</p><a href="#demo" data-demo="voice">Book a Voice demo</a></article>
-      <article id="plexus-chart"><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><h3>Plexus Chart</h3><p class="pc-sub">Smart, Ambient EMR</p><p>Turn consultations into structured draft notes and help clinicians review documentation before signing.</p><a href="#demo" data-demo="emr">Book a Chart demo</a></article>
-      <article id="plexus-claims"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg><h3>Plexus Claims</h3><p class="pc-sub">Auto-Adjudication &amp; Pre-Auth Review</p><p>Check discharge summaries, lab reports and policy rules for mismatches before staff submit a claim.</p><a href="#demo" data-demo="claims">Book a Claims demo</a></article>
-      <article id="plexus-triage"><svg class="pc-icon pc-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.4a4.6 4.6 0 0 0-6.5 6.5L12 21l8.8-8.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg><h3>Plexus Triage</h3><p class="pc-sub">Emergency Department Acuity &amp; Risk</p><p>Bring arrival vitals and relevant history into a brief for the emergency team to review and prioritise.</p><a href="#demo" data-demo="triage">Book a Triage demo</a></article>
+      <article id="plexus-voice">
+        <span class="pc-product-icon"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg></span><h3>Plexus Voice</h3><p class="pc-sub">AI Voice Booking &amp; Admission Desk</p>
+        <ul><li>Handle appointment and admission enquiries in four languages.</li><li>Give reception a clear follow-up queue.</li></ul>
+        <a class="pc-product-action" href="#demo" data-demo="voice">Book a Voice demo <span aria-hidden="true">→</span></a>
+      </article>
+      <article id="plexus-chart">
+        <span class="pc-product-icon"><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg></span><h3>Plexus Chart</h3><p class="pc-sub">Smart, Ambient EMR</p>
+        <ul><li>Turn consultations into structured draft notes.</li><li>Review documentation before a clinician signs.</li></ul>
+        <a class="pc-product-action" href="#demo" data-demo="emr">Book a Chart demo <span aria-hidden="true">→</span></a>
+      </article>
+      <article id="plexus-claims">
+        <span class="pc-product-icon"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg></span><h3>Plexus Claims</h3><p class="pc-sub">Auto-Adjudication &amp; Pre-Auth Review</p>
+        <ul><li>Check discharge summaries and lab reports against policy rules.</li><li>Flag mismatches before staff submit a claim.</li></ul>
+        <a class="pc-product-action" href="#demo" data-demo="claims">Book a Claims demo <span aria-hidden="true">→</span></a>
+      </article>
+      <article id="plexus-triage">
+        <span class="pc-product-icon"><svg class="pc-icon pc-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.4a4.6 4.6 0 0 0-6.5 6.5L12 21l8.8-8.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg></span><h3>Plexus Triage</h3><p class="pc-sub">Emergency Department Acuity &amp; Risk</p>
+        <ul><li>Bring arrival vitals and relevant history into one brief.</li><li>Help emergency teams review and prioritise arrivals.</li></ul>
+        <a class="pc-product-action" href="#demo" data-demo="triage">Book a Triage demo <span aria-hidden="true">→</span></a>
+      </article>
     </div>
-  </section>
+  </div></section>
   <section class="pc-wrap pc-section pc-personas" id="teams">
     <h2>Built for your team</h2>
     <div class="pc-persona-tabs" role="tablist" aria-label="Choose your role">
@@ -209,9 +226,9 @@
   <section id="workflow" class="pc-band">
     <div class="pc-wrap pc-section"><p class="pc-kicker">How it works</p><h2>The connected hospital loop</h2>
       <div class="pc-loop">
-        <details open><summary>Voice intake</summary><p>Capture the appointment request and relevant details once. Reception can confirm or follow up.</p></details>
-        <details><summary>Clinical handoff</summary><p>Where connected, carry intake into the chart for clinician review and surface relevant history for triage.</p></details>
-        <details><summary>Claims review</summary><p>Reuse approved clinical information to check pre-authorisation and billing against applicable policy rules.</p></details>
+        <details open><summary><span aria-hidden="true">01</span> Voice intake</summary><p>Capture the appointment request and relevant details once. Reception can confirm or follow up.</p></details>
+        <details><summary><span aria-hidden="true">02</span> Clinical handoff</summary><p>Where connected, carry intake into the chart for clinician review and surface relevant history for triage.</p></details>
+        <details><summary><span aria-hidden="true">03</span> Claims review</summary><p>Reuse approved clinical information to check pre-authorisation and billing against applicable policy rules.</p></details>
       </div>
     </div>
   </section>
@@ -253,10 +270,10 @@
               <div data-voice-results hidden>
                 <dl class="pc-voice-metrics">
                   <div><dt>Missed calls captured</dt><dd data-result="captured"></dd></div>
-                  <div><dt>Additional bookings / month</dt><dd data-result="booked"></dd></div>
-                  <div><dt>Front-desk hours saved / month</dt><dd data-result="hours"></dd></div>
+                  <div><dt>Recovered bookings / month</dt><dd data-result="booked"></dd></div>
+                  <div><dt>Reception hours saved / month</dt><dd data-result="hours"></dd></div>
                 </dl>
-                <p class="pc-voice-revenue" data-revenue hidden>Estimated monthly revenue retained <strong data-result="revenue"></strong></p>
+                <p class="pc-voice-revenue" data-revenue hidden>Estimated monthly value retained <strong data-result="revenue"></strong></p>
               </div>
             </div>
             <p>Illustrative estimate based on your inputs. Excludes implementation and operating costs. Staff time assumes 3.5 minutes saved per inbound call.</p>
@@ -389,6 +406,6 @@
 </aside>
 
 <script src="assets/js/plexus.js?v=604554624d" defer></script>
-<script src="assets/js/home-commercial.js?v=025dcdfc6e" defer></script>
+<script src="assets/js/home-commercial.js?v=3c19da7c58" defer></script>
 </body>
 </html>

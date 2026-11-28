@@ -63,6 +63,9 @@
 
   for (const tablist of document.querySelectorAll('[role="tablist"]')) {
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    const workflow = tablist.closest('.pc-visual');
+    const step = workflow?.querySelector('[data-console-step]');
+    const module = workflow?.querySelector('[data-console-module]');
     function select(tab) {
       for (const item of tabs) {
         const active = item === tab;
@@ -71,6 +74,10 @@
         const panel = document.getElementById(item.getAttribute('aria-controls'));
         panel.hidden = !active;
         panel.setAttribute('aria-hidden', String(!active));
+      }
+      if (step) {
+        step.textContent = `Step ${tabs.indexOf(tab) + 1}/${tabs.length}`;
+        module.textContent = tab.textContent.trim();
       }
     }
     for (const tab of tabs) tab.addEventListener('click', () => select(tab));
