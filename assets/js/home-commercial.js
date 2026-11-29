@@ -72,6 +72,10 @@
     const workflow = tablist.closest('.pc-visual');
     const step = workflow?.querySelector('[data-console-step]');
     const module = workflow?.querySelector('[data-console-module]');
+    const pager = tablist.closest('.pc-tour-shell')?.querySelector('[data-tour-pager]');
+    const tourStep = pager?.querySelector('[data-tour-step]');
+    const previousScreen = pager?.querySelector('[data-tour-previous]');
+    const nextScreen = pager?.querySelector('[data-tour-next]');
     function select(tab) {
       for (const item of tabs) {
         const active = item === tab;
@@ -84,6 +88,12 @@
       if (step) {
         step.textContent = `Step ${tabs.indexOf(tab) + 1}/${tabs.length}`;
         module.textContent = tab.textContent.trim();
+      }
+      if (pager) {
+        const index = tabs.indexOf(tab);
+        tourStep.textContent = `Screen ${index + 1} of ${tabs.length}`;
+        previousScreen.setAttribute('aria-disabled', String(index === 0));
+        nextScreen.setAttribute('aria-disabled', String(index === tabs.length - 1));
       }
     }
     for (const tab of tabs) tab.addEventListener('click', () => select(tab));
@@ -104,6 +114,36 @@
     if (tablist.classList.contains('pc-steps') && 'IntersectionObserver' in window) {
       cycleWorkflow(tablist, tabs, select);
     }
+    if (pager) {
+      for (const [control, movement] of [[previousScreen, -1], [nextScreen, 1]]) {
+        control.addEventListener('click', () => {
+          const active = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+          const destination = tabs[active + movement];
+          if (destination) select(destination);
+        });
+      }
+      pager.hidden = false;
+    }
+  }
+
+  for (const screen of document.querySelectorAll('.pc-tour-screen')) {
+    const callouts = screen.querySelector('.pc-tour-hotspots');
+    const insight = screen.querySelector('[data-tour-insight]');
+    const buttons = [...callouts.querySelectorAll('[data-tour-hotspot]')];
+    const instruction = insight.textContent;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const selected = button.getAttribute('aria-pressed') !== 'true';
+        for (const item of buttons) {
+          const active = selected && item === button;
+          item.setAttribute('aria-pressed', String(active));
+          document.getElementById(item.dataset.tourHotspot).toggleAttribute('data-tour-highlight', active);
+        }
+        insight.textContent = selected ? button.dataset.tourNote : instruction;
+      });
+    }
+    callouts.hidden = false;
+    insight.hidden = false;
   }
 
   const languageGroup = document.querySelector('[data-call-languages]');
@@ -322,8 +362,12 @@
             field.checked = selectedModules.includes(field.value);
           }
         }
+        const role = demoForm.elements.role;
+        const previousRole = role.value;
+        const suggestedRole = link.dataset.demoRole;
+        if (suggestedRole) role.value = suggestedRole;
         const segment = link.dataset.demoSegment;
-        const context = link.dataset.voiceEstimate || (segment && 'Tailored demo · ' + segment);
+        const context = link.dataset.voiceEstimate || link.dataset.demoContext || (segment && 'Tailored demo · ' + segment);
         if (context) {
           const summary = dialog.querySelector('[data-pilot-context]');
           summary.textContent = context;
@@ -332,6 +376,7 @@
         }
         dialog.querySelector('.pc-close').addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => {
+          if (suggestedRole && role.value === suggestedRole) role.value = previousRole;
           delete demoForm.dataset.pilotEstimate;
           demoSlot.prepend(demoForm);
           dialog.remove();
