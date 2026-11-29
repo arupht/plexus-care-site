@@ -49,6 +49,12 @@
       if (event.pointerType !== 'touch') hovering = true;
       sync();
     });
+    consoleCard.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reduced.matches) return;
+      const bounds = consoleCard.getBoundingClientRect();
+      consoleCard.style.setProperty('--pc-spot-x', `${event.clientX - bounds.left}px`);
+      consoleCard.style.setProperty('--pc-spot-y', `${event.clientY - bounds.top}px`);
+    });
     consoleCard.addEventListener('pointerleave', () => { hovering = false; sync(); });
     consoleCard.addEventListener('focusin', sync);
     consoleCard.addEventListener('focusout', () => requestAnimationFrame(sync));
