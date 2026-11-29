@@ -292,6 +292,18 @@
     link.addEventListener('click', closeMenu);
   });
 
+  const sampleReview = document.querySelector('[data-tour-review]');
+  if (sampleReview) {
+    const button = sampleReview.querySelector('button');
+    const status = sampleReview.querySelector('[role="status"]');
+    button.addEventListener('click', () => {
+      const signed = button.getAttribute('aria-pressed') === 'false';
+      button.setAttribute('aria-pressed', String(signed));
+      status.textContent = signed ? 'Sample note · Signed in this preview' : 'Sample note · Awaiting review';
+    });
+    sampleReview.hidden = false;
+  }
+
   const dialogTemplate = document.getElementById('pc-demo-template');
   const demoSlot = document.querySelector('[data-demo-slot]');
   if (dialogTemplate && typeof window.HTMLDialogElement?.prototype.showModal === 'function') {
@@ -304,17 +316,19 @@
         if (activeDialog) return;
         const dialog = dialogTemplate.content.firstElementChild.cloneNode(true);
         activeDialog = dialog;
-        const module = link.dataset.demo;
-        if (module) {
+        const selectedModules = link.dataset.demo.split(' ').filter(Boolean);
+        if (selectedModules.length) {
           for (const field of demoForm.querySelectorAll('input[name="module"]')) {
-            field.checked = field.value === module;
+            field.checked = selectedModules.includes(field.value);
           }
         }
-        if ('voiceEstimate' in link.dataset) {
+        const segment = link.dataset.demoSegment;
+        const context = link.dataset.voiceEstimate || (segment && 'Tailored demo · ' + segment);
+        if (context) {
           const summary = dialog.querySelector('[data-pilot-context]');
-          summary.textContent = link.dataset.voiceEstimate;
+          summary.textContent = context;
           summary.hidden = false;
-          demoForm.dataset.pilotEstimate = link.dataset.voiceEstimate;
+          demoForm.dataset.pilotEstimate = context;
         }
         dialog.querySelector('.pc-close').addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => {

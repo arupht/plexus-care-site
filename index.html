@@ -75,7 +75,7 @@
 })(window, document, 'yu2i2u48j9');
 </script>
 
-<link rel="stylesheet" href="assets/css/home-commercial.css?v=f7a7f2e983">
+<link rel="stylesheet" href="assets/css/home-commercial.css?v=98b17317d0">
 </head>
 <body class="pc-home">
 <a class="pc-skip" href="#main-content">Skip to content</a>
@@ -110,6 +110,14 @@
           <a class="pc-button" href="#demo" data-demo>Book a Demo</a>
           <a class="pc-button pc-outline" href="https://demo.plexus-care.com/" rel="nofollow" data-voice-hero><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Try Live Voice Demo</a>
         </div>
+        <div class="pc-demo-callout">
+          <span aria-label="English, Hindi, Kannada and Bengali">EN · HI · KN · BN</span>
+          <a href="tel:+919582220608">Bengaluru demo desk <strong>+91 95822 20608</strong></a>
+        </div>
+        <figure class="pc-care-hero">
+          <img src="assets/img/plexus-clinic-team.webp" alt="Two clinicians in an Indian outpatient clinic review a tablet together" width="960" height="640" decoding="async" fetchpriority="high">
+          <figcaption>Care-team illustration</figcaption>
+        </figure>
       </div>
       <div class="pc-visual" aria-labelledby="pc-preview-heading">
         <div class="pc-console-bar">
@@ -225,31 +233,78 @@
         <a class="pc-product-action" href="#demo" data-demo="triage" aria-label="Explore workflow for Plexus Triage">Explore workflow <span aria-hidden="true">→</span></a>
       </article>
     </div>
-    <section class="pc-shift" id="operational-shift" aria-labelledby="pc-shift-title">
-      <div class="pc-shift-head">
-        <h3 id="pc-shift-title">Operational Shift</h3>
-        <div class="pc-persona-tabs pc-shift-tabs" role="tablist" aria-label="Compare hospital workflows">
-          <button type="button" id="pc-shift-before-tab" role="tab" aria-controls="pc-shift-before" aria-selected="true">Traditional Hospital Workflow</button>
-          <button type="button" id="pc-shift-after-tab" role="tab" aria-controls="pc-shift-after" aria-selected="false" tabindex="-1">With PlexusCare OS</button>
+  </div></section>
+  <section id="product-tour" class="pc-wrap pc-section pc-tour" aria-labelledby="pc-tour-title">
+    <div class="pc-tour-head">
+      <div><p class="pc-kicker">Product tour</p><h2 id="pc-tour-title">See the product screens.</h2></div>
+      <p>Four simulated screens with sample data.</p>
+    </div>
+    <div class="pc-tour-shell">
+      <div class="pc-persona-tabs pc-tour-tabs" role="tablist" aria-label="Explore product screens">
+        <button type="button" role="tab" id="pc-tour-tab-voice" aria-controls="pc-tour-voice" aria-selected="true"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Voice Receptionist</button>
+        <button type="button" role="tab" id="pc-tour-tab-chart" aria-controls="pc-tour-chart" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> Ambient SOAP Chart</button>
+        <button type="button" role="tab" id="pc-tour-tab-claims" aria-controls="pc-tour-claims" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Pre-Auth Claims Audit</button>
+        <button type="button" role="tab" id="pc-tour-tab-triage" aria-controls="pc-tour-triage" aria-selected="false" tabindex="-1"><svg class="pc-icon pc-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.4a4.6 4.6 0 0 0-6.5 6.5L12 21l8.8-8.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg> ED Acuity Triage</button>
+      </div>
+      <div class="pc-tour-screen" id="pc-tour-voice" role="tabpanel" aria-labelledby="pc-tour-tab-voice" aria-hidden="false" tabindex="0">
+        <div class="pc-tour-toolbar"><h3>Reception queue</h3><span class="pc-tour-status">Simulated incoming call</span></div>
+        <div class="pc-tour-grid">
+          <div class="pc-tour-card">
+            <h4>Incoming and recently handled</h4>
+            <ul class="pc-event-list">
+              <li><b>BN</b><span>New appointment</span><small>In progress</small></li>
+              <li><b>KN</b><span>Return visit</span><small>Confirmed</small></li>
+              <li><b>HI</b><span>Admission enquiry</span><small>Follow-up</small></li>
+              <li><b>EN</b><span>Schedule change</span><small>Updated</small></li>
+            </ul>
+          </div>
+          <div class="pc-tour-card pc-tour-call">
+            <h4>Captured from the call</h4>
+            <svg class="pc-wave" viewBox="0 0 118 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5v5"/><path d="M11 10.5v11"/><path d="M19 12.5v7"/><path d="M27 7.5v17"/><path d="M35 4v24"/><path d="M43 9v14"/><path d="M51 12v8"/><path d="M59 6.5v19"/><path d="M67 2.5v27"/><path d="M75 10.5v11"/><path d="M83 8v16"/><path d="M91 5v22"/><path d="M99 12v8"/><path d="M107 9.5v13"/><path d="M115 13v6"/></svg>
+            <dl class="pc-tour-facts"><div><dt>Specialty</dt><dd>Gynaecology</dd></div><div><dt>Requested slot</dt><dd>Tomorrow · 11:00 AM</dd></div></dl>
+            <span class="pc-status-ok">WhatsApp follow-up · sample confirmed</span>
+          </div>
         </div>
       </div>
-      <p class="pc-shift-note" id="pc-shift-note">Illustrative pilot scenario. Actual results vary by site.</p>
-      <div id="pc-shift-before" role="tabpanel" aria-labelledby="pc-shift-before-tab" aria-describedby="pc-shift-note" tabindex="0">
-        <dl class="pc-shift-grid">
-          <div><dt><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Front Desk</dt><dd><strong>25–35% missed calls</strong><span>Manual follow-up logs</span></dd></div>
-          <div><dt><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> OPD &amp; ED Charting</dt><dd><strong>50% of a shift typing</strong><span>Prior reports left unread</span></dd></div>
-          <div><dt><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Insurance Claims</dt><dd><strong>60–90 min per check</strong><span>Manual TPA review</span></dd></div>
+      <div class="pc-tour-screen" id="pc-tour-chart" role="tabpanel" aria-labelledby="pc-tour-tab-chart" aria-hidden="true" tabindex="0" hidden>
+        <div class="pc-tour-toolbar"><h3>Consultation note</h3><span class="pc-tour-status">OPD sample · Draft</span></div>
+        <div class="pc-tour-vitals"><span>BP <b>122/78</b></span><span>Pulse <b>76 bpm</b></span><span>SpO₂ <b>98%</b></span></div>
+        <dl class="pc-tour-soap">
+          <div><dt>Subjective</dt><dd>Patient describes intermittent knee discomfort after climbing stairs.</dd></div>
+          <div><dt>Objective</dt><dd>Vitals recorded. Exam findings available in the visit note.</dd></div>
+          <div><dt>Assessment</dt><dd>Draft summary awaiting clinician review.</dd></div>
+          <div><dt>Plan</dt><dd>Clinician to confirm the plan and follow-up.</dd></div>
         </dl>
+        <div class="pc-tour-sign" data-tour-review hidden><button class="pc-button pc-outline" type="button" aria-pressed="false">Clinician Review &amp; Sign</button><span role="status">Sample note · Awaiting review</span></div>
       </div>
-      <div id="pc-shift-after" class="pc-shift-after" role="tabpanel" aria-labelledby="pc-shift-after-tab" aria-describedby="pc-shift-note" aria-hidden="true" tabindex="0" hidden>
-        <dl class="pc-shift-grid">
-          <div><dt><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Front Desk</dt><dd><strong>24/7 multilingual intake</strong><span>Calls go into a follow-up queue</span></dd></div>
-          <div><dt><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> OPD &amp; ED Charting</dt><dd><strong>Ambient SOAP drafts</strong><span>Three-line ED acuity brief</span></dd></div>
-          <div><dt><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Insurance Claims</dt><dd><strong>&lt;5 min pre-auth audit target</strong><span>Check policy rules and flag mismatches</span></dd></div>
-        </dl>
+      <div class="pc-tour-screen" id="pc-tour-claims" role="tabpanel" aria-labelledby="pc-tour-tab-claims" aria-hidden="true" tabindex="0" hidden>
+        <div class="pc-tour-toolbar"><h3>Pre-authorisation review</h3><span class="pc-tour-status">Sample audit · 4m 12s</span></div>
+        <table class="pc-tour-audit">
+          <thead><tr><th scope="col">Check</th><th scope="col">Policy or source</th><th scope="col">Clinical record</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Diagnosis &amp; ICD/tariff</th><td>Code and tariff match</td><td>Matched entries</td><td><span class="pc-status-ok">✓ Verified</span></td></tr>
+            <tr><th scope="row">Demographic DOB</th><td>1980</td><td>1981</td><td><span class="pc-status-warn">1-year mismatch</span></td></tr>
+            <tr><th scope="row">Pre-auth packet</th><td>Source records required</td><td>Documents attached</td><td>Human review</td></tr>
+          </tbody>
+        </table>
+        <p class="pc-tour-note">Illustrative timing. Verify the date of birth before submission.</p>
       </div>
-    </section>
-  </div></section>
+      <div class="pc-tour-screen" id="pc-tour-triage" role="tabpanel" aria-labelledby="pc-tour-tab-triage" aria-hidden="true" tabindex="0" hidden>
+        <div class="pc-tour-toolbar"><h3>Emergency arrivals</h3><span class="pc-tour-status">Simulated ED board</span></div>
+        <div class="pc-tour-grid">
+          <div class="pc-tour-card">
+            <h4>Arrival ED-014 <span class="pc-status-warn">Priority Review</span></h4>
+            <dl class="pc-tour-facts"><div><dt>Blood pressure</dt><dd>98/64 mmHg</dd></div><div><dt>Pulse</dt><dd>108 bpm</dd></div><div><dt>SpO₂</dt><dd>93%</dd></div></dl>
+          </div>
+          <div class="pc-tour-card">
+            <h4>Prior reports · 3-line brief</h4>
+            <ol class="pc-tour-brief"><li>Prior discharge note lists asthma.</li><li>Last visit record lists an inhaler.</li><li>Medication list needs reconciliation.</li></ol>
+          </div>
+        </div>
+        <p class="pc-tour-note">The clinical team reviews the brief and assigns acuity.</p>
+      </div>
+    </div>
+  </section>
   <section class="pc-wrap pc-section pc-personas" id="teams">
     <h2>Built for your team</h2>
     <div class="pc-persona-tabs" role="tablist" aria-label="Choose your role">
@@ -265,6 +320,17 @@
     </div>
     <div class="pc-team" id="team-partners" role="tabpanel" aria-labelledby="tab-partners" aria-hidden="true" tabindex="0" hidden>
       <h3>Follow the workflow from intake to claims</h3><p>Assess the pilot economics, on-premises rollout, and ABDM and NHCX integration options.</p><a class="pc-button" href="#demo" data-demo>Discuss a partnership</a>
+    </div>
+  </section>
+  <section id="facilities" class="pc-band" aria-labelledby="pc-facilities-title">
+    <div class="pc-wrap pc-section">
+      <p class="pc-kicker">Who it’s for</p><h2 id="pc-facilities-title">Built for Indian care teams.</h2>
+      <div class="pc-segments">
+        <article><span class="pc-product-icon"><svg class="pc-icon pc-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.4a4.6 4.6 0 0 0-6.5 6.5L12 21l8.8-8.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg></span><h3>Multi-Specialty Hospitals</h3><ul><li>Multi-department voice intake</li><li>Priority review at ED arrival</li><li>High-volume pre-auth checks</li></ul><a href="#demo" data-demo="voice triage claims" data-demo-segment="Multi-Specialty Hospitals" aria-label="Book a tailored demo for Multi-Specialty Hospitals">Book a tailored demo <span aria-hidden="true">→</span></a></article>
+        <article><span class="pc-product-icon"><svg class="pc-icon pc-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span><h3>Mid-Sized Nursing Homes</h3><p>30–100 beds</p><ul><li>After-hours admission enquiries</li><li>Four languages for reception</li><li>Prepare cashless claim packets</li></ul><a href="#demo" data-demo="voice claims" data-demo-segment="Mid-Sized Nursing Homes" aria-label="Book a tailored demo for Mid-Sized Nursing Homes">Book a tailored demo <span aria-hidden="true">→</span></a></article>
+        <article><span class="pc-product-icon"><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg></span><h3>OPD Clinics &amp; Polyclinics</h3><ul><li>Appointment intake in four languages</li><li>Ambient SOAP drafts for review</li><li>A follow-up queue for reception</li></ul><a href="#demo" data-demo="voice emr" data-demo-segment="OPD Clinics &amp; Polyclinics" aria-label="Book a tailored demo for OPD Clinics and Polyclinics">Book a tailored demo <span aria-hidden="true">→</span></a></article>
+        <article><span class="pc-product-icon"><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg></span><h3>TPA &amp; Insurance Desks</h3><ul><li>Check pre-submission documents</li><li>Flag demographic and tariff gaps</li><li>Review clinical mismatches</li></ul><a href="#demo" data-demo="claims" data-demo-segment="TPA &amp; Insurance Desks" aria-label="Book a tailored demo for TPA and Insurance Desks">Book a tailored demo <span aria-hidden="true">→</span></a></article>
+      </div>
     </div>
   </section>
   <section id="workflow" class="pc-band">
@@ -302,16 +368,73 @@
       <details><summary>Does it integrate with existing HIS or EMRs?</summary><p>We review the interfaces your system supports and agree the fields and approvals for any read or write access. Reception can use a standalone queue while integration is scoped.</p></details>
       <details><summary>Which Indian languages are supported?</summary><p>The Voice AI demo supports English, Hindi, Kannada and Bengali. Test your preferred language in the live demo.</p></details>
     </div>
-    <section class="pc-architecture" aria-labelledby="pc-architecture-title">
-      <h3 id="pc-architecture-title">India’s digital health rails</h3>
+    <section id="integrations" class="pc-architecture" aria-labelledby="pc-architecture-title">
+      <h3 id="pc-architecture-title">Works with what you already use.</h3>
       <ul class="pc-architecture-items">
-        <li><svg class="pc-icon pc-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.4a4.6 4.6 0 0 0-6.5 6.5L12 21l8.8-8.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg><div><strong>ABDM</strong><span>Ayushman Bharat Digital Mission integration scoped per pilot</span></div></li>
-        <li><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg><div><strong>NHCX</strong><span>National Health Claims Exchange integration scoped per pilot</span></div></li>
-        <li><svg class="pc-icon pc-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><div><strong>DPDP Act 2023</strong><span>Privacy and consent requirements reviewed during pilot planning</span></div></li>
-        <li><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><div><strong>On-premises option</strong><span>Hosting and network isolation scoped to the site</span></div></li>
-        <li><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><div><strong>Pilot enquiries</strong><span>Clinics and hospitals in Bengaluru and across India</span></div></li>
+        <li><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><div><strong>HIS &amp; EMRs</strong><span>API or HL7 interface review, or a standalone queue</span></div></li>
+        <li><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><div><strong>Hospital phone lines</strong><span>SIP, PRI or cloud routing scoped to your setup</span></div></li>
+        <li><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><div><strong>WhatsApp Business</strong><span>Booking follow-ups and confirmations, subject to setup</span></div></li>
+        <li><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg><div><strong>ABDM &amp; NHCX</strong><span>India’s digital health rails, scoped per pilot</span></div></li>
+        <li><svg class="pc-icon pc-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><div><strong>On-premises servers</strong><span>Hosting and network isolation reviewed with your IT team</span></div></li>
       </ul>
+      <p class="pc-integration-caption">DPDP Act 2023 privacy and consent planning · Pilot enquiries from Bengaluru and across India</p>
     </section>
+  </section>
+  <div class="pc-wrap pc-section pc-comparison-wrap">
+    <section class="pc-shift" id="operational-shift" aria-labelledby="pc-shift-title">
+      <h3 id="pc-shift-title">Typical hospital setup vs. PlexusCare OS</h3>
+      <p class="pc-compare-note" id="pc-compare-context">The baseline is an illustrative manual setup. Existing systems and pilot scope vary.</p>
+      <table class="pc-compare-table" aria-describedby="pc-compare-context">
+        <colgroup><col class="pc-compare-capability"><col><col></colgroup>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Typical hospital / legacy HIS</th><th scope="col">PlexusCare OS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">24/7 phone booking</th><td>Staff desk or separate IVR</td><td>English, Hindi, Kannada and Bengali intake</td></tr>
+          <tr><th scope="row">Ambient voice-to-SOAP</th><td>Typed or dictated notes</td><td>Structured drafts for clinician review</td></tr>
+          <tr><th scope="row">ED vitals and prior reports</th><td>Manual review across records</td><td>Arrival vitals and a short acuity brief</td></tr>
+          <tr><th scope="row">Pre-auth mismatch audit</th><td>Manual policy and record checks</td><td>Automated checks. &lt;5 min pilot target</td></tr>
+          <tr><th scope="row">Keep the existing HIS / EMR</th><td>Depends on interfaces</td><td>Scoped integration or standalone queue</td></tr>
+          <tr><th scope="row">On-premises deployment</th><td>Depends on vendor and setup</td><td>Available as a scoped option</td></tr>
+          <tr><th scope="row">ABDM and NHCX</th><td>Depends on integration status</td><td>Integration readiness reviewed per pilot</td></tr>
+          <tr><th scope="row">Clinician sign-off</th><td>Local sign-off process</td><td>Review and sign drafts before use</td></tr>
+        </tbody>
+      </table>
+      <details class="pc-compare-scenario">
+      <summary>View an illustrative pilot scenario</summary>
+      <div class="pc-shift-head">
+        <div class="pc-persona-tabs pc-shift-tabs" role="tablist" aria-label="Compare hospital workflows">
+          <button type="button" id="pc-shift-before-tab" role="tab" aria-controls="pc-shift-before" aria-selected="true">Traditional Hospital Workflow</button>
+          <button type="button" id="pc-shift-after-tab" role="tab" aria-controls="pc-shift-after" aria-selected="false" tabindex="-1">With PlexusCare OS</button>
+        </div>
+      </div>
+      <p class="pc-shift-note" id="pc-shift-note">Illustrative pilot scenario. Actual results vary by site.</p>
+      <div id="pc-shift-before" role="tabpanel" aria-labelledby="pc-shift-before-tab" aria-describedby="pc-shift-note" tabindex="0">
+        <dl class="pc-shift-grid">
+          <div><dt><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Front Desk</dt><dd><strong>25–35% missed calls</strong><span>Manual follow-up logs</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> OPD &amp; ED Charting</dt><dd><strong>50% of a shift typing</strong><span>Prior reports left unread</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Insurance Claims</dt><dd><strong>60–90 min per check</strong><span>Manual TPA review</span></dd></div>
+        </dl>
+      </div>
+      <div id="pc-shift-after" class="pc-shift-after" role="tabpanel" aria-labelledby="pc-shift-after-tab" aria-describedby="pc-shift-note" aria-hidden="true" tabindex="0" hidden>
+        <dl class="pc-shift-grid">
+          <div><dt><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Front Desk</dt><dd><strong>24/7 multilingual intake</strong><span>Calls go into a follow-up queue</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> OPD &amp; ED Charting</dt><dd><strong>Ambient SOAP drafts</strong><span>Three-line ED acuity brief</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Insurance Claims</dt><dd><strong>&lt;5 min pre-auth audit target</strong><span>Check policy rules and flag mismatches</span></dd></div>
+        </dl>
+      </div>
+      </details>
+    </section>
+  </div>
+  <section id="pilot-rollout" class="pc-band" aria-labelledby="pc-rollout-title">
+    <div class="pc-wrap pc-section">
+      <p class="pc-kicker">Pilot rollout</p><h2 id="pc-rollout-title">Four steps to a live pilot.</h2>
+      <ol class="pc-rollout">
+        <li><span aria-hidden="true">01</span><h3>Scope workflow and security</h3><p>Agree the first service, data access and hosting.</p></li>
+        <li><span aria-hidden="true">02</span><h3>Connect phone and queue</h3><p>Set up call routing and an HIS link or standalone queue.</p></li>
+        <li><span aria-hidden="true">03</span><h3>Configure doctors and payer rules</h3><p>Check schedules, routing and the rules in scope.</p></li>
+        <li><span aria-hidden="true">04</span><h3>Run the pilot and review capacity</h3><p>Review bookings, handoffs and workload with staff.</p></li>
+      </ol>
+      <p class="pc-rollout-note">We confirm timing after scoping access and integrations.</p>
+    </div>
   </section>
   <section class="pc-band" id="roi">
     <div class="pc-wrap pc-section">
@@ -483,6 +606,6 @@
 </aside>
 
 <script src="assets/js/plexus.js?v=604554624d" defer></script>
-<script src="assets/js/home-commercial.js?v=42d9208222" defer></script>
+<script src="assets/js/home-commercial.js?v=89e39189b8" defer></script>
 </body>
 </html>
