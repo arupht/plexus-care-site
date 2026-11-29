@@ -75,7 +75,7 @@
 })(window, document, 'yu2i2u48j9');
 </script>
 
-<link rel="stylesheet" href="assets/css/home-commercial.css?v=492c800105">
+<link rel="stylesheet" href="assets/css/home-commercial.css?v=f7a7f2e983">
 </head>
 <body class="pc-home">
 <a class="pc-skip" href="#main-content">Skip to content</a>
@@ -137,15 +137,16 @@
           </div>
           <div class="pc-sample-controls">
             <button type="button" class="pc-sample-button" data-sample-play aria-describedby="pc-sample-mode" hidden>Play Voice Sample</button>
-            <span id="pc-sample-mode">Visual simulation</span>
+            <span id="pc-sample-mode" title="Uses a voice installed on this device, or synthesized cues when unavailable.">Simulated audio</span>
             <svg class="pc-wave" viewBox="0 0 118 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5v5"/><path d="M11 10.5v11"/><path d="M19 12.5v7"/><path d="M27 7.5v17"/><path d="M35 4v24"/><path d="M43 9v14"/><path d="M51 12v8"/><path d="M59 6.5v19"/><path d="M67 2.5v27"/><path d="M75 10.5v11"/><path d="M83 8v16"/><path d="M91 5v22"/><path d="M99 12v8"/><path d="M107 9.5v13"/><path d="M115 13v6"/></svg>
           </div>
           <div data-call-example aria-live="polite" aria-atomic="true">
             <p data-call-transcript lang="bn">কাল সকাল ১১টার দিকে গাইনির ডাক্তার দেখাতে চাই।</p>
             <p data-call-translation>“I’d like to see a gynaecologist tomorrow around 11 a.m.”</p>
             <dl class="pc-preview-data pc-entities">
-              <div><dt>Dept</dt><dd>Gynaecology <span aria-hidden="true">✓</span></dd></div>
-              <div><dt>Slot</dt><dd><span data-call-time>Tomorrow, around 11 a.m.</span> <span aria-hidden="true">✓</span></dd></div>
+              <div data-call-field="department"><dt>Dept</dt><dd>Gynaecology <span aria-hidden="true">✓</span></dd></div>
+              <div data-call-field="slot"><dt>Slot</dt><dd><span data-call-time>Tomorrow, ~11:00 AM</span> <span aria-hidden="true">✓</span></dd></div>
+              <div class="pc-abdm-row" data-call-field="abdm"><dt>ABDM Sync</dt><dd>Ready <span aria-hidden="true">✓</span></dd><span class="pc-abdm-sample">Simulation</span></div>
             </dl>
           </div>
           <a href="https://demo.plexus-care.com/" rel="nofollow">Try the live voice demo</a>
@@ -189,7 +190,7 @@
         <h3>Plexus Voice</h3><p class="pc-outcome">Give reception one queue for appointment and admission requests in four languages.</p>
         <div class="pc-widget pc-widget-voice">
           <svg class="pc-wave" viewBox="0 0 118 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5v5"/><path d="M11 10.5v11"/><path d="M19 12.5v7"/><path d="M27 7.5v17"/><path d="M35 4v24"/><path d="M43 9v14"/><path d="M51 12v8"/><path d="M59 6.5v19"/><path d="M67 2.5v27"/><path d="M75 10.5v11"/><path d="M83 8v16"/><path d="M91 5v22"/><path d="M99 12v8"/><path d="M107 9.5v13"/><path d="M115 13v6"/></svg>
-          <div><span>Sample call</span><strong>Follow-up queued</strong></div>
+          <div><strong>Follow-up queued</strong><button type="button" class="pc-tile-play" data-sample-from-tile hidden>Play Voice Sample</button></div>
         </div>
         <a class="pc-product-action" href="#demo" data-demo="voice" aria-label="Explore workflow for Plexus Voice">Explore workflow <span aria-hidden="true">→</span></a>
       </article>
@@ -224,6 +225,30 @@
         <a class="pc-product-action" href="#demo" data-demo="triage" aria-label="Explore workflow for Plexus Triage">Explore workflow <span aria-hidden="true">→</span></a>
       </article>
     </div>
+    <section class="pc-shift" id="operational-shift" aria-labelledby="pc-shift-title">
+      <div class="pc-shift-head">
+        <h3 id="pc-shift-title">Operational Shift</h3>
+        <div class="pc-persona-tabs pc-shift-tabs" role="tablist" aria-label="Compare hospital workflows">
+          <button type="button" id="pc-shift-before-tab" role="tab" aria-controls="pc-shift-before" aria-selected="true">Traditional Hospital Workflow</button>
+          <button type="button" id="pc-shift-after-tab" role="tab" aria-controls="pc-shift-after" aria-selected="false" tabindex="-1">With PlexusCare OS</button>
+        </div>
+      </div>
+      <p class="pc-shift-note" id="pc-shift-note">Illustrative pilot scenario. Actual results vary by site.</p>
+      <div id="pc-shift-before" role="tabpanel" aria-labelledby="pc-shift-before-tab" aria-describedby="pc-shift-note" tabindex="0">
+        <dl class="pc-shift-grid">
+          <div><dt><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Front Desk</dt><dd><strong>25–35% missed calls</strong><span>Manual follow-up logs</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> OPD &amp; ED Charting</dt><dd><strong>50% of a shift typing</strong><span>Prior reports left unread</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Insurance Claims</dt><dd><strong>60–90 min per check</strong><span>Manual TPA review</span></dd></div>
+        </dl>
+      </div>
+      <div id="pc-shift-after" class="pc-shift-after" role="tabpanel" aria-labelledby="pc-shift-after-tab" aria-describedby="pc-shift-note" aria-hidden="true" tabindex="0" hidden>
+        <dl class="pc-shift-grid">
+          <div><dt><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Front Desk</dt><dd><strong>24/7 multilingual intake</strong><span>Calls go into a follow-up queue</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg> OPD &amp; ED Charting</dt><dd><strong>Ambient SOAP drafts</strong><span>Three-line ED acuity brief</span></dd></div>
+          <div><dt><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg> Insurance Claims</dt><dd><strong>&lt;5 min pre-auth audit target</strong><span>Check policy rules and flag mismatches</span></dd></div>
+        </dl>
+      </div>
+    </section>
   </div></section>
   <section class="pc-wrap pc-section pc-personas" id="teams">
     <h2>Built for your team</h2>
@@ -244,15 +269,32 @@
   </section>
   <section id="workflow" class="pc-band">
     <div class="pc-wrap pc-section"><p class="pc-kicker">How it works</p><h2>The connected hospital loop</h2>
-      <div class="pc-loop">
-        <details open><summary><span aria-hidden="true">01</span> Voice intake <svg class="pc-flow-bridge" viewBox="0 0 24 12" fill="none" aria-hidden="true"><path d="M0 6h19m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.25"/><circle cx="3" cy="6" r="2" fill="currentColor"/></svg></summary><p>Capture requests once so reception can confirm or follow up.</p></details>
-        <details><summary><span aria-hidden="true">02</span> Clinical handoff <svg class="pc-flow-bridge" viewBox="0 0 24 12" fill="none" aria-hidden="true"><path d="M0 6h19m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.25"/><circle cx="3" cy="6" r="2" fill="currentColor"/></svg></summary><p>Where integrated, bring intake and relevant history into the clinician’s review.</p></details>
-        <details><summary><span aria-hidden="true">03</span> Claims review</summary><p>Check approved records against pre-authorisation and billing rules.</p></details>
-      </div>
+      <ol class="pc-loop" role="list">
+        <li>
+          <details open>
+            <summary><span aria-hidden="true">01</span><strong>Voice intake</strong></summary>
+            <p>Capture requests once so reception can confirm or follow up.</p>
+          </details>
+          <svg class="pc-flow-bridge" viewBox="0 0 64 16" preserveAspectRatio="none" fill="none" aria-hidden="true"><path class="pc-flow-track" d="M0 8h60m-6-4 6 4-6 4"/><path class="pc-flow-pulse" d="M0 8h60" pathLength="100"/></svg>
+        </li>
+        <li>
+          <details>
+            <summary><span aria-hidden="true">02</span><strong>Clinical handoff</strong></summary>
+            <p>Where integrated, bring intake and relevant history into the clinician’s review.</p>
+          </details>
+          <svg class="pc-flow-bridge" viewBox="0 0 64 16" preserveAspectRatio="none" fill="none" aria-hidden="true"><path class="pc-flow-track" d="M0 8h60m-6-4 6 4-6 4"/><path class="pc-flow-pulse" d="M0 8h60" pathLength="100"/></svg>
+        </li>
+        <li>
+          <details>
+            <summary><span aria-hidden="true">03</span><strong>Claims review</strong></summary>
+            <p>Check approved records against pre-authorisation and billing rules.</p>
+          </details>
+        </li>
+      </ol>
     </div>
   </section>
   <section class="pc-wrap pc-section pc-split" id="security">
-    <div><p class="pc-kicker">Security &amp; ABDM</p><h2>Choose how you deploy.</h2><p>Agree hosting, access, consent and audit requirements with your team.</p><div class="pc-integration-note"><svg class="pc-icon pc-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> ABDM &amp; NHCX integration scoped per pilot</div><a href="#demo" data-demo>Discuss deployment</a></div>
+    <div><p class="pc-kicker">Security &amp; ABDM</p><h2>Choose how you deploy.</h2><p>Agree hosting, access, consent and audit requirements with your team.</p><a href="#demo" data-demo>Discuss deployment</a></div>
     <div class="pc-faq">
       <h3>Common questions</h3>
       <details><summary>How long does deployment take?</summary><p>We agree a pilot timeline after reviewing phone routing, security and the modules you want. A standalone voice pilot can start without an EMR integration.</p></details>
@@ -260,6 +302,16 @@
       <details><summary>Does it integrate with existing HIS or EMRs?</summary><p>We review the interfaces your system supports and agree the fields and approvals for any read or write access. Reception can use a standalone queue while integration is scoped.</p></details>
       <details><summary>Which Indian languages are supported?</summary><p>The Voice AI demo supports English, Hindi, Kannada and Bengali. Test your preferred language in the live demo.</p></details>
     </div>
+    <section class="pc-architecture" aria-labelledby="pc-architecture-title">
+      <h3 id="pc-architecture-title">India’s digital health rails</h3>
+      <ul class="pc-architecture-items">
+        <li><svg class="pc-icon pc-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.4a4.6 4.6 0 0 0-6.5 6.5L12 21l8.8-8.9a4.6 4.6 0 0 0 0-6.5Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg><div><strong>ABDM</strong><span>Ayushman Bharat Digital Mission integration scoped per pilot</span></div></li>
+        <li><svg class="pc-icon pc-icon-claim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 6 2 2 4-4"/></svg><div><strong>NHCX</strong><span>National Health Claims Exchange integration scoped per pilot</span></div></li>
+        <li><svg class="pc-icon pc-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><div><strong>DPDP Act 2023</strong><span>Privacy and consent requirements reviewed during pilot planning</span></div></li>
+        <li><svg class="pc-icon pc-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><div><strong>On-premises option</strong><span>Hosting and network isolation scoped to the site</span></div></li>
+        <li><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><div><strong>Pilot enquiries</strong><span>Clinics and hospitals in Bengaluru and across India</span></div></li>
+      </ul>
+    </section>
   </section>
   <section class="pc-band" id="roi">
     <div class="pc-wrap pc-section">
@@ -350,6 +402,12 @@
     </div>
   </section>
 </main>
+<nav class="pc-mobile-actions" aria-label="Quick actions" hidden>
+  <div class="pc-wrap">
+    <a class="pc-button pc-outline" href="https://demo.plexus-care.com/" rel="nofollow"><svg class="pc-icon pc-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg> Try Voice AI</a>
+    <a class="pc-button" href="#demo" data-demo>Book a Demo</a>
+  </div>
+</nav>
 <template id="pc-demo-template">
   <dialog class="pc-dialog" id="demo-modal" aria-labelledby="pc-dialog-title">
     <div class="pc-dialog-top"><h2 id="pc-dialog-title">Book a Live Demo</h2><button class="pc-close" type="button" aria-label="Close demo form">×</button></div>
@@ -425,6 +483,6 @@
 </aside>
 
 <script src="assets/js/plexus.js?v=604554624d" defer></script>
-<script src="assets/js/home-commercial.js?v=335cc05d54" defer></script>
+<script src="assets/js/home-commercial.js?v=42d9208222" defer></script>
 </body>
 </html>

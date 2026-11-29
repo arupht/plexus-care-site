@@ -108,62 +108,172 @@
 
   const languageGroup = document.querySelector('[data-call-languages]');
   if (languageGroup) {
+    const voicePanel = languageGroup.closest('[role="tabpanel"]');
+    const playSample = voicePanel.querySelector('[data-sample-play]');
     const sample = document.querySelector('[data-call-example]');
     const transcript = sample.querySelector('[data-call-transcript]');
     const translation = sample.querySelector('[data-call-translation]');
     const requestedTime = sample.querySelector('[data-call-time]');
     const aroundEleven = requestedTime.textContent;
+    const fields = Object.fromEntries([...sample.querySelectorAll('[data-call-field]')].map(field => [field.dataset.callField, field]));
+    const phaseTimes = [0, 1280, 2530];
     const calls = {
-      bn: [transcript.textContent, translation.textContent, aroundEleven],
-      kn: ['ನಾಳೆ ಬೆಳಿಗ್ಗೆ ೧೧ ಗಂಟೆಗೆ ಗೈನೆಕಾಲಜಿ ವೈದ್ಯರ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬೇಕು.', '“I need a gynaecology appointment tomorrow at 11 a.m.”', 'Tomorrow, 11 a.m.'],
-      hi: ['कल सुबह ११ बजे के आसपास गायनेकोलॉजिस्ट को दिखाना है।', '“I’d like to consult a gynaecologist tomorrow around 11 a.m.”', aroundEleven],
-      en: ['“Hi, I need a gynaecology slot for tomorrow around 11 a.m.”', '', aroundEleven],
+      bn: [
+        [['কাল সকাল ১১টার দিকে', 'slot'], ['গাইনির ডাক্তার', 'department'], ['দেখাতে চাই।']],
+        translation.textContent, aroundEleven,
+      ],
+      kn: [
+        [['ನಾಳೆ ಬೆಳಿಗ್ಗೆ ೧೧ ಗಂಟೆಗೆ', 'slot'], ['ಗೈನೆಕಾಲಜಿ ವೈದ್ಯರ', 'department'], ['ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬೇಕು.']],
+        '“I need a gynaecology appointment tomorrow at 11 a.m.”', 'Tomorrow, 11:00 AM',
+      ],
+      hi: [
+        [['कल सुबह ११ बजे के आसपास', 'slot'], ['गायनेकोलॉजिस्ट को', 'department'], ['दिखाना है।']],
+        '“I’d like to consult a gynaecologist tomorrow around 11 a.m.”', aroundEleven,
+      ],
+      en: [
+        [['“Hi, I need a gynaecology slot', 'department'], ['for tomorrow'], ['around 11 a.m.”', 'slot']],
+        '', aroundEleven,
+      ],
     };
     const languageButtons = [...languageGroup.querySelectorAll('button')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let language = transcript.lang;
+    let phraseNodes = [];
+    let timers = [];
+    let stopAudio;
     let fade;
+
+    function renderTranscript() {
+      const [phrases, translated, time] = calls[language];
+      phraseNodes = phrases.map(([spoken]) => {
+        const span = document.createElement('span');
+        span.textContent = spoken;
+        return span;
+      });
+      transcript.lang = language;
+      transcript.replaceChildren(...phraseNodes.flatMap((node, index) => index ? [' ', node] : [node]));
+      translation.textContent = translated;
+      translation.hidden = !translated;
+      requestedTime.textContent = time;
+    }
+
+    function stopSample(completed = false) {
+      timers.forEach(clearTimeout);
+      timers = [];
+      stopAudio?.();
+      stopAudio = undefined;
+      delete voicePanel.dataset.playing;
+      delete voicePanel.dataset.samplePhase;
+      playSample.textContent = 'Play Voice Sample';
+      for (const node of phraseNodes) delete node.dataset.callHighlight;
+      if (!completed) {
+        for (const field of Object.values(fields)) delete field.dataset.callReady;
+      }
+    }
+
+    function launchAudio(phrases) {
+      const engine = window.speechSynthesis;
+      const voices = engine?.getVoices().filter(voice =>
+        voice.localService && voice.lang.toLowerCase().split(/[-_]/)[0] === language) ?? [];
+      const voice = voices.find(candidate => candidate.lang.toLowerCase() === language + '-in') ?? voices[0];
+      if (voice && typeof SpeechSynthesisUtterance === 'function') {
+        const speech = new SpeechSynthesisUtterance(phrases.map(([spoken]) => spoken).join(' ').replace(/[“”]/g, ''));
+        speech.voice = voice;
+        speech.lang = voice.lang;
+        speech.rate = 1.12;
+        speech.volume = .7;
+        engine.speak(speech);
+        return () => engine.cancel();
+      }
+
+      const Audio = window.AudioContext ?? window.webkitAudioContext;
+      if (!Audio) return;
+      let audio;
+      try {
+        audio = new Audio();
+        const notes = audio.createOscillator();
+        const level = audio.createGain();
+        const start = audio.currentTime + .04;
+        notes.type = 'sine';
+        level.gain.value = 0;
+        for (const [index, position] of phaseTimes.entries()) {
+          const when = start + position / 1000;
+          notes.frequency.setValueAtTime([227, 262, 294][index], when);
+          level.gain.setValueAtTime(0, when);
+          level.gain.linearRampToValueAtTime(.028, when + .045);
+          level.gain.linearRampToValueAtTime(0, when + .22);
+        }
+        notes.connect(level).connect(audio.destination);
+        notes.start(start);
+        notes.stop(start + 3);
+        audio.resume().catch(() => {});
+        return () => audio.close().catch(() => {});
+      } catch {
+        audio?.close().catch(() => {});
+      }
+    }
+
+    function showPhase(index) {
+      const [phrases] = calls[language];
+      const priorField = phrases[index - 1]?.[1];
+      if (priorField) fields[priorField].dataset.callReady = '';
+      voicePanel.dataset.samplePhase = String(index + 1);
+      for (const [position, node] of phraseNodes.entries()) {
+        node.toggleAttribute('data-call-highlight', position === index);
+      }
+    }
+
+    playSample.addEventListener('click', () => {
+      if (timers.length) {
+        stopSample();
+        return;
+      }
+      stopSample();
+      voicePanel.dataset.playing = '';
+      playSample.textContent = 'Stop Voice Sample';
+      showPhase(0);
+      const [phrases] = calls[language];
+      stopAudio = launchAudio(phrases);
+      timers = [
+        ...phaseTimes.slice(1).map((time, index) => setTimeout(() => showPhase(index + 1), time)),
+        setTimeout(() => showPhase(phraseNodes.length), 3450),
+        setTimeout(() => { fields.abdm.dataset.callReady = ''; }, 3670),
+        setTimeout(() => stopSample(true), 4000),
+      ];
+    });
+
+    new MutationObserver(() => {
+      if (voicePanel.hidden && timers.length) stopSample();
+    }).observe(voicePanel, { attributeFilter: ['hidden'] });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && timers.length) stopSample();
+    });
+
     for (const button of languageButtons) {
       button.addEventListener('click', () => {
         if (button.getAttribute('aria-pressed') === 'true') return;
-        const language = button.dataset.language;
-        const [spoken, translated, time] = calls[language];
+        stopSample();
+        language = button.dataset.language;
         for (const item of languageButtons) item.setAttribute('aria-pressed', String(item === button));
-        transcript.lang = language;
-        transcript.textContent = spoken;
-        translation.textContent = translated;
-        translation.hidden = !translated;
-        requestedTime.textContent = time;
+        renderTranscript();
         fade?.cancel();
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!reduced.matches) {
           fade = sample.animate([{ opacity: .58 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
         }
       });
     }
+    renderTranscript();
     languageGroup.hidden = false;
-  }
-
-  const playSample = document.querySelector('[data-sample-play]');
-  if (playSample) {
-    const voicePanel = playSample.closest('[role="tabpanel"]');
-    let playback;
-    function stopSample() {
-      clearTimeout(playback);
-      playback = null;
-      voicePanel.removeAttribute('data-playing');
-      playSample.textContent = 'Play Voice Sample';
-    }
-    playSample.addEventListener('click', () => {
-      if (playback) {
-        stopSample();
-        return;
-      }
-      voicePanel.dataset.playing = '';
-      playSample.textContent = 'Stop Voice Sample';
-      playback = setTimeout(stopSample, 2800);
-    });
-    new MutationObserver(() => {
-      if (voicePanel.hidden && playback) stopSample();
-    }).observe(voicePanel, { attributeFilter: ['hidden'] });
     playSample.hidden = false;
+
+    const tilePlay = document.querySelector('[data-sample-from-tile]');
+    tilePlay?.addEventListener('click', () => {
+      if (voicePanel.hidden) document.getElementById('tab-voice').click();
+      playSample.focus({ preventScroll: true });
+      voicePanel.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (!timers.length) playSample.click();
+    });
+    if (tilePlay) tilePlay.hidden = false;
   }
 
   const menu = document.querySelector('.pc-menu');
@@ -350,6 +460,20 @@
       });
     }
     presets.hidden = false;
+  }
+
+  const mobileActions = document.querySelector('.pc-mobile-actions');
+  if (mobileActions && 'IntersectionObserver' in window) {
+    const footer = document.querySelector('footer');
+    const smallScreen = matchMedia('(max-width: 767px)');
+    let nearFooter = footer.getBoundingClientRect().top <= window.innerHeight + 12;
+    const refreshMobileActions = () => { mobileActions.hidden = !smallScreen.matches || nearFooter; };
+    new IntersectionObserver(([entry]) => {
+      nearFooter = entry.isIntersecting;
+      refreshMobileActions();
+    }, { rootMargin: '0px 0px 12px 0px' }).observe(footer);
+    smallScreen.addEventListener('change', refreshMobileActions);
+    refreshMobileActions();
   }
 
   const shortcutTemplate = document.getElementById('pc-shortcut-template');
